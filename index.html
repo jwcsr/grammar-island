@@ -902,14 +902,14 @@ function update(dt){
  if(petG){var tx=PL.x+Math.sin(PL.yaw)*1.4+Math.cos(PL.yaw)*.9,tz=PL.z+Math.cos(PL.yaw)*1.4-Math.sin(PL.yaw)*.9;var pd=Math.hypot(tx-petPos.x,tz-petPos.z);if(pd>8){petPos.x=tx;petPos.z=tz;}
   petPos.x+=(tx-petPos.x)*Math.min(1,dt*3);petPos.z+=(tz-petPos.z)*Math.min(1,dt*3);var pg=hAt(petPos.x,petPos.z);if(!pg)pg=PL.y;petPos.y+=(pg-petPos.y)*Math.min(1,dt*8);
   var t0=performance.now()/1000;petG.position.set(petPos.x,petPos.y+(S.pet>1?.9+Math.sin(t0*3)*.15:Math.abs(Math.sin(t0*8))*(pd>.3?.12:0)),petPos.z);petG.rotation.y=Math.atan2(PL.x-petPos.x,PL.z-petPos.z);}
- if(OB.active){$('cmp').className='';$('talk').className='btn gr';return;}
+ if(OB.active){if($('cmp').className)$('cmp').className='';if($('talk').className!=='btn gr')$('talk').className='btn gr';return;}
  var cp=camera.position;LABELS.forEach(function(L){var d=Math.hypot(L.x-cp.x,L.z-cp.z,L.y-cp.y);L.s.visible=d>3.3;});
  /* NPCs */
  nearNPC=null;var best=2.4,t=performance.now()/1000;
  NPCS.forEach(function(n){var d=Math.hypot(n.x-PL.x,n.z-PL.z);if(n.type==='area')n.mk.position.y=2.9+Math.sin(t*3+n.k)*.08;if(d<7)n.g.rotation.y=Math.atan2(PL.x-n.x,PL.z-n.z);if(d<best){best=d;nearNPC=n.k;}});
- var tk=$('talk');tk.className=(nearNPC!==null&&!uiBusy)?'btn gr on':'btn gr';if(nearNPC!==null)tk.textContent=nearNPC<12?'💬 '+AREAS[nearNPC].npc:(nearNPC===12?'🛒 Shop':'🎮 Arcade');
+ var tk=$('talk'),tc=(nearNPC!==null&&!uiBusy)?'btn gr on':'btn gr';if(tk.className!==tc)tk.className=tc;if(nearNPC!==null){var tt=nearNPC<12?'💬 '+AREAS[nearNPC].npc:(nearNPC===12?'🛒 Shop':'🎮 Arcade');if(tk.textContent!==tt)tk.textContent=tt;}
  var k=rec(),p=NPCS[k];var ddx=p.x-PL.x,ddz=p.z-PL.z,dd=Math.hypot(ddx,ddz);
- if(dd>3){var ang=Math.atan2(-ddx,-ddz)-PL.yaw;var deg=(-ang*180/Math.PI);$('cmpA').style.transform='rotate('+deg+'deg)';$('cmpA').style.webkitTransform='rotate('+deg+'deg)';$('cmpT').textContent=AREAS[k].icon+' '+AREAS[k].npc+' · '+Math.round(dd)+' m';$('cmp').className='on';}else $('cmp').className='';}
+ if(dd>3){var ang=Math.atan2(-ddx,-ddz)-PL.yaw;var deg=(-ang*180/Math.PI);$('cmpA').style.transform='rotate('+deg+'deg)';$('cmpA').style.webkitTransform='rotate('+deg+'deg)';var ct=AREAS[k].icon+' '+AREAS[k].npc+' · '+Math.round(dd)+' m';if($('cmpT').textContent!==ct)$('cmpT').textContent=ct;if($('cmp').className!=='on')$('cmp').className='on';}else if($('cmp').className)$('cmp').className='';}
 var CONF=[];
 function celebrate(){var cols=['#e4572e','#ffd166','#3aa655','#1fa2c4','#7b4fa0','#ff6fae'];for(var i=0;i<90;i++){var m=new THREE.Mesh(new THREE.BoxGeometry(.18,.18,.06),M(cols[i%6]));m.position.set(CX+(Math.random()-.5)*2,4+Math.random(),CZ+(Math.random()-.5)*2);scene.add(m);CONF.push({m:m,vx:(Math.random()-.5)*7,vy:5+Math.random()*6,vz:(Math.random()-.5)*7,t:3});}}
 function confStep(dt){CONF=CONF.filter(function(c){c.t-=dt;c.vy-=9*dt;c.m.position.x+=c.vx*dt;c.m.position.y+=c.vy*dt;c.m.position.z+=c.vz*dt;c.m.rotation.x+=dt*6;c.m.rotation.y+=dt*4;if(c.t<=0||c.m.position.y<1){scene.remove(c.m);return false;}return true;});}
@@ -1013,12 +1013,12 @@ var CATS=[['pet','🐾 Haustiere'],['avatar','🧢 Avatar'],['deco','🏰 Burg-D
 function openShop(cat){auto=null;var c=$('dlgC');var h=head('🛒','Shop','🪙 '+S.coins+' Münzen',true);
  h+='<div class="row" style="margin-top:0">'+CATS.map(function(x){return '<button class="btn '+(x[0]===cat?'':'b3')+'" data-c="'+x[0]+'" style="font-size:16px;min-height:40px;padding:6px 12px">'+x[1]+'</button>';}).join('')+'</div>';
  SHOP.filter(function(it){return cat==='avatar'?(it.cat==='hat'||it.cat==='cape'):it.cat===cat;}).forEach(function(it){var o=owns(it),eq=(it.pet&&S.pet===it.pet)||(it.hat&&S.hat===it.hat)||(it.cat==='cape'&&o)||(it.cat==='deco'&&o);
-  var btn=!o?'<button class="btn '+(S.coins>=it.price?'gr':'b3')+'" data-buy="'+it.id+'"'+(S.coins>=it.price?'':' disabled')+'>🪙 '+it.price+'</button>':(it.pet||it.hat)?'<button class="btn '+(eq?'b3':'b2')+'" data-eq="'+it.id+'">'+(eq?'✓ An – ablegen':'Anziehen')+'</button>':'<span style="font-weight:900;color:#237a3a">✓ Gehört dir</span>';
+  var btn=!o?'<button class="btn '+(S.coins>=it.price?'gr':'b3')+'" data-buy="'+it.id+'"'+(S.coins>=it.price?'':' style="opacity:.6"')+'>🪙 '+it.price+'</button>':(it.pet||it.hat)?'<button class="btn '+(eq?'b3':'b2')+'" data-eq="'+it.id+'">'+(eq?'✓ An – ablegen':'Anziehen')+'</button>':'<span style="font-weight:900;color:#237a3a">✓ Gehört dir</span>';
   h+='<div class="ar" style="cursor:default"><div class="ic" style="font-size:32px">'+it.icon+'</div><div class="tx"><b>'+it.name+'</b><span>'+(it.cat==='deco'?'steht an deiner Burg':it.cat==='pet'?'läuft dir hinterher':'für deine Figur (🎥-Ansicht)')+'</span></div><div>'+btn+'</div></div>';});
  h+='<p class="muted">Münzen gibt es für richtige Antworten und in der Arcade. Alles, was du kaufst, steckt in deinem Speicher-Code.</p>';
  c.innerHTML=h;ov('dlg',true);c.scrollTop=0;bindClose();
  Array.prototype.forEach.call(c.querySelectorAll('[data-c]'),function(b){b.onclick=function(){openShop(b.getAttribute('data-c'));};});
- Array.prototype.forEach.call(c.querySelectorAll('[data-buy]'),function(b){b.onclick=function(){var it=SHOP.filter(function(x){return x.id===b.getAttribute('data-buy');})[0];if(S.coins<it.price)return;S.coins-=it.price;S.own|=(1<<it.bit);if(it.pet)S.pet=it.pet;if(it.hat)S.hat=it.hat;
+ Array.prototype.forEach.call(c.querySelectorAll('[data-buy]'),function(b){b.onclick=function(){var it=SHOP.filter(function(x){return x.id===b.getAttribute('data-buy');})[0];if(S.coins<it.price){toast('Dir fehlen noch '+(it.price-S.coins)+' 🪙 – löse Aufgaben bei den Personen oder spiel in der Arcade!');return;}S.coins-=it.price;S.own|=(1<<it.bit);if(it.pet)S.pet=it.pet;if(it.hat)S.hat=it.hat;
   save();hud();if(it.cat==='deco')buildCastle();else buildPlayer();toast(it.icon+' '+it.name+' gekauft!'+(it.cat==='deco'?' Schau an deiner Burg!':(it.pet?'':' Tipp: 👁️ oben = Ansicht wechseln')));openShop(cat);};});
  Array.prototype.forEach.call(c.querySelectorAll('[data-eq]'),function(b){b.onclick=function(){var it=SHOP.filter(function(x){return x.id===b.getAttribute('data-eq');})[0];if(it.pet)S.pet=S.pet===it.pet?0:it.pet;if(it.hat)S.hat=S.hat===it.hat?0:it.hat;save();buildPlayer();openShop(cat);};});}
 
