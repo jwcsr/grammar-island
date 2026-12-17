@@ -40,6 +40,10 @@ button{font-family:inherit}
 #start h1 span{color:#3aa655}
 .name{width:100%;font-size:20px;padding:10px 12px;border-radius:12px;border:3px solid #10324a;background:#fff;color:#10324a;font-family:inherit}
 .swr{margin:6px 0}
+.fig{display:flex;gap:12px;align-items:flex-start}.figPrev{flex:0 0 96px;width:96px;height:144px;background:#eaf6fb;border:3px solid #9fd8df;border-radius:16px;padding:4px}.figPrev svg{width:100%;height:100%}.figOpts{flex:1;min-width:0}
+.fig .swr b{display:inline-block;min-width:78px;font-size:14px}.fig .sw{width:30px;height:30px;margin:2px}
+.chipf{display:inline-block;margin:2px;padding:6px 10px;border-radius:999px;border:2px solid #9fd8df;background:#fff;color:#10324a;font-weight:800;font-size:14px;min-height:36px}.chipf.on{background:#1f5fa8;border-color:#1f5fa8;color:#fff}
+@media (max-width:520px){.fig{flex-direction:column;align-items:center}}
 .swr b{display:inline-block;width:86px;font-size:15px;vertical-align:middle}
 .sw{display:inline-block;width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #9a8a70;margin:3px;padding:0;cursor:pointer;vertical-align:middle}
 .sw.on{box-shadow:0 0 0 4px #e4572e}
@@ -106,6 +110,7 @@ button{font-family:inherit}
 .ar.cl{opacity:.55}
 .wis h3:first-child{margin-top:0}
 .wis p{font-size:16px}
+.howmini{font-size:14px;line-height:1.4;background:#eaf7ee;border:2px solid #3aa655;border-radius:12px;padding:8px 10px;margin:8px 0 0}
 </style>
 <style id="darkfix">/* helle Kästen behalten auch im Dunkelmodus dunkle Schrift */
 .rtext,.rtext summary,.rtx,.rw1,.scat,.scat b,.sin span,.slot.f,.cwr.sel,.cwr.ok,.cwr.sel .cwd,.cwr.ok .cwd,.wsl li.ok,.newit,.tip,.souv span{color:#10324a!important}
@@ -146,12 +151,13 @@ document.addEventListener("DOMContentLoaded",function(){var n=document.getElemen
 
 <div class="ov on" id="start"><div class="card">
  <h1>🏝️ Grammar <span>Island</span></h1>
- <p class="muted">Testversion · 12 Grammatik-Bereiche · Shop · Arcade</p>
+ <p class="muted">Englisch-Grammatik Klasse 5–10 · 12 Bereiche · Shop · Arcade</p>
+ <p class="howmini">① Vorname eingeben · ② zu den Personen laufen und Aufgaben lösen · ③ <b>Speicher-Code am Ende aufschreiben oder fotografieren!</b></p>
  <div id="stNew">
   <p style="font-weight:900;margin:12px 0 4px">Dein Vorname:</p>
   <input class="name" id="nm" maxlength="12" autocomplete="off" autocapitalize="words" placeholder="z. B. Lena">
-  <div class="swr" id="swShirt"><b>T-Shirt:</b></div>
-  <div class="swr" id="swSkin"><b>Haut:</b></div>
+  <p style="font-weight:900;margin:12px 0 4px">Deine Figur:</p>
+  <div id="figStart"></div>
   <p class="err" id="nmErr"></p>
   <div class="row"><button class="btn gr" id="bNew">▶ Neues Spiel</button></div>
   <div id="contBox" class="row" style="display:none"><button class="btn b2" id="bCont">⏩ Weiterspielen</button></div>
@@ -160,7 +166,7 @@ document.addEventListener("DOMContentLoaded",function(){var n=document.getElemen
  </div>
  <div id="stCode" style="display:none">
   <p style="font-weight:900;margin:12px 0 4px">Gib deinen Speicher-Code ein:</p>
-  <input class="name" id="codeIn" maxlength="24" autocomplete="off" autocapitalize="characters" placeholder="LENA-XXXXX-XXXXX">
+  <input class="name" id="codeIn" maxlength="36" autocomplete="off" autocapitalize="characters" placeholder="LENA-XXXXX-XXXXX-XXXXX-XXXXX">
   <p class="err" id="codeErr"></p>
   <div class="row"><button class="btn gr" id="bLoad">▶ Weiterspielen</button><button class="btn b3" id="bBack">← Zurück</button></div>
  </div>
@@ -169,7 +175,7 @@ document.addEventListener("DOMContentLoaded",function(){var n=document.getElemen
 
 <div id="hud">
  <div id="top"><span id="tName"></span> · 🏳️ <span id="tFlags">0</span> · 🪙 <span id="tCoins">0</span> · 🎟️ <span id="tTix">0</span></div>
- <div id="topR"><button class="hb" id="bPass" aria-label="Inselpass">📋</button><button class="hb" id="bCode" aria-label="Speicher-Code">💾</button><button class="hb" id="bHome" aria-label="Zur Burg">🏰</button><button class="hb" id="bGo" aria-label="Kompass">🧭</button><button class="hb" id="bView" aria-label="Ansicht wechseln">🎥</button><button class="hb" id="bHelp" aria-label="Hilfe">❓</button></div>
+ <div id="topR"><button class="hb" id="bPass" aria-label="Inselpass">📋</button><button class="hb" id="bCode" aria-label="Speicher-Code">💾</button><button class="hb" id="bHome" aria-label="Zur Burg">🏰</button><button class="hb" id="bGo" aria-label="Kompass">🧭</button><button class="hb" id="bFig" aria-label="Figur ändern">🎨</button><button class="hb" id="bView" aria-label="Ansicht wechseln">👁️</button><button class="hb" id="bHelp" aria-label="Hilfe">❓</button></div>
  <div id="cmp"><span id="cmpA">▲</span><span id="cmpT"></span></div>
  <div id="joy"><div id="knob"></div></div>
  <button id="jump" aria-label="Springen">⤒<small>JUMP</small></button>
@@ -455,11 +461,173 @@ GEN.g12=[
 ];
 AREAS.forEach(function(a){a.open=!!GEN[a.id];});
 
+/* ================= MEHR AUFGABEN: Satzbaukästen für G01, G05, G07–G12 ================= */
+/* Subjekte: [Text, Person] – 1 = I, 2 = you, 3 = he/she/it, 4 = we/they */
+var SB=[['I',1],['You',2],['He',3],['She',3],['We',4],['They',4],['My brother',3],['Our teacher',3],['My friends',4],['The kids',4],['Lisa',3],['Tom and Ben',4],['My mum',3],['Jamal',3]];
+var SB3=SB.filter(function(s){return s[1]===3;}),SBP=SB.filter(function(s){return s[1]!==3;});
+/* Verben: Grundform, 3. Person, Past, 3. Form, -ing, Objekt */
+var VB=[['play','plays','played','played','playing','football'],['watch','watches','watched','watched','watching','a film'],['visit','visits','visited','visited','visiting','their grandma'],['clean','cleans','cleaned','cleaned','cleaning','the kitchen'],['cook','cooks','cooked','cooked','cooking','dinner'],['read','reads','read','read','reading','a comic'],['write','writes','wrote','written','writing','an email'],['eat','eats','ate','eaten','eating','pizza'],['buy','buys','bought','bought','buying','new shoes'],['drink','drinks','drank','drunk','drinking','tea'],['make','makes','made','made','making','a cake'],['take','takes','took','taken','taking','photos'],['wash','washes','washed','washed','washing','the car'],['build','builds','built','built','building','a treehouse'],['sell','sells','sold','sold','selling','old toys'],['open','opens','opened','opened','opening','the window'],['learn','learns','learned','learned','learning','new words'],['feed','feeds','fed','fed','feeding','the cat'],['paint','paints','painted','painted','painting','the fence'],['carry','carries','carried','carried','carrying','the boxes']];
+function sbj(s,first){return first?s[0]:lcSubj(s[0]);}
+function obj(v,s){return v[5]==='their grandma'?(s[1]===1?'my grandma':s[1]===2?'your grandma':s[0]==='He'||s[0]==='My brother'||s[0]==='Jamal'||s[0]==='Our teacher'?'his grandma':s[1]===3?'her grandma':s[0]==='We'?'our grandma':'their grandma'):v[5];}
+function beP(s){return s[1]===1?'am':s[1]===3?'is':'are';}
+function beW(s){return s[1]===1||s[1]===3?'was':'were';}
+function haveP(s){return s[1]===3?'has':'have';}
+function doP(s){return s[1]===3?'does':'do';}
+function pres(s,v){return s[1]===3?v[1]:v[0];}
+var TPRES=['every day','on Sundays','after school','every weekend','twice a week'],TPAST=['yesterday','last week','two days ago','last summer','on Monday'],TFUT=['tomorrow','next week','on Saturday','next summer','this evening'];
+function pron(s){return s[0]==='I'?'I':s[0]==='You'?'you':s[1]===3?(['She','Lisa','My mum','Our teacher'].indexOf(s[0])>=0?'she':'he'):s[0]==='We'?'we':'they';}
+function mix(oldF,newF,p){return function(){return Math.random()<p?oldF():newF();};}
+
+/* ---------- G01: Fragen & Verneinung ---------- */
+var N01={
+ s1:function(){var r=Math.random(),s=rnd(SB),v=rnd(VB);
+  if(r<.35){var t=rnd(TPRES);return mc(G+' '+sbj(s)+' '+v[0]+' '+obj(v,s)+' '+t+'?',cap(doP(s)),[cap(s[1]===3?'do':'does'),cap(beP(s)),'Did'],'Frage im simple present: Do / Does + Subjekt + Grundform. he/she/it → does');}
+  if(r<.6){var t2=rnd(TPAST);return mc(G+' '+sbj(s)+' '+v[0]+' '+obj(v,s)+' '+t2+'?','Did',[cap(doP(s)),cap(beW(s)),'Done'],'Signalwort für die Vergangenheit ('+t2+') → Did + Subjekt + Grundform');}
+  if(r<.85){var t3=rnd(TPRES);var neg=s[1]===3?"doesn't":"don't";return mc(sbj(s,1)+' '+G+' '+v[0]+' '+obj(v,s)+' '+t3+'.',neg,[s[1]===3?"don't":"doesn't",s[1]===1?"am not":s[1]===3?"isn't":"aren't","not"],'Verneinung: don\'t / doesn\'t + Grundform');}
+  var t4=rnd(TPAST);return mc(sbj(s,1)+' '+G+' '+v[0]+' '+obj(v,s)+' '+t4+'.',"didn't",["doesn't","don't","wasn't"],'Vergangenheit verneinen: didn\'t + Grundform');},
+ s2:function(){var r=Math.random(),s=rnd(SB),v=rnd(VB);
+  if(r<.3){var t=rnd(TPRES);return gap('Make it negative: '+sbj(s,1)+' '+pres(s,v)+' '+obj(v,s)+' '+t+'.<br>→ '+sbj(s,1)+' '+G+' '+obj(v,s)+' '+t+'.',[(s[1]===3?"doesn't ":"don't ")+v[0]],'don\'t / doesn\'t + Grundform (ohne -s!)');}
+  if(r<.6){var t2=rnd(TPAST);return gap('Make it negative: '+sbj(s,1)+' '+v[2]+' '+obj(v,s)+' '+t2+'.<br>→ '+sbj(s,1)+' '+G+' '+obj(v,s)+' '+t2+'.',["didn't "+v[0]],'didn\'t + Grundform');}
+  if(r<.8){var t3=rnd(TPRES);return gap('Make a question: '+sbj(s,1)+' '+pres(s,v)+' '+obj(v,s)+' '+t3+'.<br>→ '+G,[cap(doP(s))+' '+sbj(s)+' '+v[0]+' '+obj(v,s).replace(/^my /,'your ')+' '+t3+'?',cap(doP(s))+' '+sbj(s)+' '+v[0]+' '+obj(v,s)+' '+t3+'?'],'Do / Does + Subjekt + Grundform …?');}
+  var t4=rnd(TPAST);return gap('Make a question: '+sbj(s,1)+' '+v[2]+' '+obj(v,s)+' '+t4+'.<br>→ '+G,['Did '+sbj(s)+' '+v[0]+' '+obj(v,s)+' '+t4+'?','Did '+sbj(s)+' '+v[0]+' '+obj(v,s).replace(/^my /,'your ')+' '+t4+'?'],'Did + Subjekt + Grundform …?');},
+ s3:function(){var r=Math.random(),s=rnd(SB.filter(function(x){return x[0]!=='I'&&x[0]!=='You';})),v=rnd(VB.filter(function(x){return x[0]!=='visit';}));
+  var past=Math.random()<.5,t=past?rnd(TPAST):rnd(TPRES),aux=past?'did':doP(s);
+  if(r<.5){var ws=['What',aux].concat(sbj(s).split(' '),[v[0]],t.split(' '),['?']);return order(ws,['What',aux].concat(sbj(s).split(' '),[v[0]],t.split(' ')).join(' ')+'?','Fragewort – '+aux+' – Subjekt – Grundform – Zeit');}
+  if(r<.75){var tw=past?'When':'How often';var ws2=tw.split(' ').concat([aux],sbj(s).split(' '),[v[0]],obj(v,s).split(' '),['?']);return order(ws2,tw+' '+aux+' '+sbj(s)+' '+v[0]+' '+obj(v,s)+'?','Fragewort – Hilfsverb – Subjekt – Grundform – Objekt');}
+  return gap('Ask about the <u>underlined</u> part:<br>'+sbj(s,1)+' '+(past?v[2]:pres(s,v))+' <u>'+obj(v,s)+'</u> '+t+'.<br>→ '+G,['What '+aux+' '+sbj(s)+' '+v[0]+' '+t+'?'],'What + '+aux+' + Subjekt + Grundform + Zeit?');}};
+
+/* ---------- G05: will & going to ---------- */
+var N05={
+ SP:[['I\'m thirsty.','get you a glass of water'],['It\'s so dark in here.','turn on the light'],['This bag is really heavy.','help you'],['I can\'t do this maths task.','explain it to you'],['The phone is ringing!','answer it'],['I\'ve forgotten my pen.','lend you mine'],['It\'s cold in here.','close the window'],['I don\'t understand the word.','look it up'],['Somebody is at the door.','open it'],['I\'m hungry.','make you a sandwich']],
+ EV:[['Look at those black clouds!','It','is','rain'],['Be careful! The glass is too close to the edge.','It','is','fall'],['Look! Tom is running too fast.','He','is','fall'],['The bus is coming and we are still at home.','We','are','miss the bus'],['She is driving very fast.','She','is','have an accident'],['The sky is blue and there are no clouds.','It','is','be a sunny day'],['Look at the score: 4–0 with five minutes to go!','They','are','win the match']],
+ s1:function(){var r=Math.random();
+  if(r<.33){var p=rnd(N05.SP);return mc('“'+p[0]+'” – “Don\'t worry, I '+G+' '+p[1]+'!”',"'ll",["am going to","am","would"],'Spontane Entscheidung / Angebot im Moment → will (\'ll)');}
+  if(r<.66){var e=rnd(N05.EV);return mc(e[0]+' '+e[1]+' '+G+' '+e[3]+'.',e[2]+' going to',['will',''+e[2],'going'],'Man SIEHT schon, was passiert (Beweis) → going to');}
+  var s=rnd(SB),v=rnd(VB),t=rnd(TFUT);return mc(sbj(s,1)+' '+(s[1]===3?'has':'have')+' already planned it: '+sbj(s)+' '+G+' '+v[0]+' '+obj(v,s)+' '+t+'.',beP(s)+' going to',['will',beP(s),'going to'],'Fester Plan → am / is / are going to + Grundform');},
+ s2:function(){var r=Math.random(),s=rnd(SB),v=rnd(VB),t=rnd(TFUT);
+  if(r<.35)return gap('(will) '+sbj(s,1)+' '+G+' ('+v[0]+') '+obj(v,s)+' '+t+'.',['will '+v[0]],'will + Grundform – für alle Personen gleich');
+  if(r<.55)return gap('(will – negative) '+sbj(s,1)+' '+G+' ('+v[0]+') '+obj(v,s)+' '+t+'.',["won't "+v[0]],'won\'t (= will not) + Grundform');
+  if(r<.85)return gap('(going to) '+sbj(s,1)+' '+G+' ('+v[0]+') '+obj(v,s)+' '+t+'.',[beP(s)+' going to '+v[0]],'am / is / are + going to + Grundform');
+  return gap('(going to – negative) '+sbj(s,1)+' '+G+' ('+v[0]+') '+obj(v,s)+' '+t+'.',[beP(s)+" not going to "+v[0]],'am not / isn\'t / aren\'t + going to + Grundform');},
+ s3:function(){var r=Math.random(),s=rnd(SB.filter(function(x){return x[0]!=='I';})),v=rnd(VB),t=rnd(TFUT);
+  if(r<.4){var b=s[1]===3?'is':'are';return gap('Make a question with <b>going to</b>:<br>'+sbj(s)+' / '+v[0]+' '+obj(v,s)+' / '+t+'<br>→ '+G,[cap(b)+' '+sbj(s)+' going to '+v[0]+' '+obj(v,s)+' '+t+'?'],'Am / Is / Are + Subjekt + going to + Grundform …?');}
+  if(r<.7)return gap('Make a question with <b>will</b>:<br>'+sbj(s)+' / '+v[0]+' '+obj(v,s)+' / '+t+'<br>→ '+G,['Will '+sbj(s)+' '+v[0]+' '+obj(v,s)+' '+t+'?'],'Will + Subjekt + Grundform …?');
+  var e=rnd(N05.EV),p=rnd(N05.SP);return Math.random()<.5?gap(e[0]+' '+e[1]+' '+G+' ('+e[3].split(' ')[0]+') '+e[3].split(' ').slice(1).join(' ')+'.',[e[2]+' going to '+e[3].split(' ')[0]],'Beweis → going to'):gap('“'+p[0]+'” – “I '+G+' ('+p[1].split(' ')[0]+') '+p[1].split(' ').slice(1).join(' ')+'.”',["will "+p[1].split(' ')[0]],'Spontanes Angebot → will');}};
+
+/* ---------- G07: Modalverben ---------- */
+var N07={
+ MEAN:[['Du musst deine Hausaufgaben machen.','You ___ do your homework.','must',["mustn't","needn't","can"]],['Du darfst hier nicht rauchen.','You ___ smoke here.',"mustn't",["needn't","must","don't have to"]],['Du musst nicht kommen, wenn du nicht willst.','You ___ come if you don\'t want to.',"needn't",["mustn't","can't","must"]],['Du solltest mehr Wasser trinken.','You ___ drink more water.','should',['must','can','would']],['Sie kann drei Sprachen sprechen.','She ___ speak three languages.','can',['must','should','may']],['Darf ich das Fenster öffnen?','___ I open the window?','May',['Must','Should','Will']],['Wir müssen heute nicht zur Schule gehen.','We ___ go to school today.',"don't have to",["mustn't","can't","shouldn't"]],['Er sollte nicht so viel Zucker essen.','He ___ eat so much sugar.',"shouldn't","mustn't needn't can't".split(' ')],['Ich kann nicht schwimmen.','I ___ swim.',"can't",["mustn't","needn't","don't"]],['Ihr dürft euer Handy im Unterricht nicht benutzen.','You ___ use your phones in class.',"mustn't",["needn't","shouldn't","don't have to"]]],
+ MOD:['can','must','should','may','could','might'],
+ s1:function(){if(Math.random()<.45){var m=rnd(N07.MEAN);return mc('🇩🇪 '+m[0]+'<br>'+m[1].replace('___',G),m[2],m[3],'mustn\'t = nicht dürfen! · needn\'t / don\'t have to = nicht müssen · should = sollte');}
+  var s=rnd(SB),v=rnd(VB),md=rnd(N07.MOD);return mc(sbj(s,1)+' '+md+' '+G+' '+obj(v,s)+'.',v[0],[v[1]===v[0]?v[4]:v[1],'to '+v[0],v[4]],'Nach can / must / should …: Grundform ohne to und ohne -s');},
+ s2:function(){var r=Math.random(),s=rnd(SB),v=rnd(VB);
+  if(r<.25)return gap('(must → Vergangenheit) '+cap(rnd(TPAST))+' '+sbj(s)+' '+G+' ('+v[0]+') '+obj(v,s)+'.',['had to '+v[0]],'must in der Vergangenheit → had to + Grundform');
+  if(r<.45)return gap('(must → Zukunft) '+cap(rnd(TFUT))+' '+sbj(s)+' '+G+' ('+v[0]+') '+obj(v,s)+'.',['will have to '+v[0]],'must in der Zukunft → will have to + Grundform');
+  if(r<.65)return gap('(can → Vergangenheit) When '+sbj(s)+' '+beW(s)+' six, '+pron(s)+' '+G+' ('+v[0]+') '+obj(v,s)+'.',['could '+v[0],'was able to '+v[0],'were able to '+v[0]],'can in der Vergangenheit → could (oder was/were able to)');
+  if(r<.8)return gap('(can → Zukunft) '+cap(rnd(TFUT))+' '+sbj(s)+' '+G+' ('+v[0]+') '+obj(v,s)+'.',['will be able to '+v[0]],'can in der Zukunft → will be able to + Grundform');
+  return gap('(have to) '+sbj(s,1)+' '+G+' ('+v[0]+') '+obj(v,s)+' '+rnd(TPRES)+'.',[haveP(s)+' to '+v[0]],'he / she / it → has to · sonst have to');},
+ s3:function(){var r=Math.random(),s=rnd(SB),v=rnd(VB);
+  if(r<.3)return gap('Rewrite with <b>be allowed to</b>:<br>'+sbj(s,1)+' can '+v[0]+' '+obj(v,s)+'.<br>→ '+G,[sbj(s,1)+' '+beP(s)+' allowed to '+v[0]+' '+obj(v,s)+'.'],'am / is / are allowed to + Grundform');
+  if(r<.55)return gap('Rewrite with <b>be allowed to</b>:<br>'+sbj(s,1)+" couldn't "+v[0]+' '+obj(v,s)+' '+rnd(TPAST)+'.<br>→ '+sbj(s,1)+' '+G+' '+v[0]+' '+obj(v,s)+' …',[beW(s)+" not allowed to"],'Vergangenheit verneint: wasn\'t / weren\'t allowed to');
+  if(r<.8){var q=s[1]===3?'Does':'Do';var ss=s[0]==='I'?['I','Do']:[sbj(s),q];return gap('Make a question with <b>have to</b>:<br>'+sbj(s,1)+' '+haveP(s)+' to '+v[0]+' '+obj(v,s)+'.<br>→ '+G,[ss[1]+' '+ss[0]+' have to '+v[0]+' '+obj(v,s)+'?'],'Do / Does + Subjekt + have to + Grundform …?');}
+  var neg=s[1]===3?"doesn't":"don't";return gap('🇩🇪 nicht müssen: '+sbj(s,1)+' '+G+' '+v[0]+' '+obj(v,s)+' '+rnd(TFUT)+'.',[neg+' have to',"needn't"],'nicht müssen = don\'t / doesn\'t have to oder needn\'t (NICHT mustn\'t!)');}};
+
+/* ---------- G08: Relativsätze ---------- */
+/* [Nomen, Pronomen, Relativsatz-Rest, Satz mit Personalpronomen, Objekt-Typ (weglassbar)] */
+var RCL=[['the girl','who','won the race','She won the race.',0],['the man','who','lives next door','He lives next door.',0],['the teacher','who','helped me','She helped me.',0],['the boy','who','we met at the party','We met him at the party.',1],['the woman','who','I saw at the station','I saw her at the station.',1],['the players','who','scored the goals','They scored the goals.',0],['the doctor','who','my mum works with','My mum works with him.',1],['the bike','which','I bought last year','I bought it last year.',1],['the bus','which','goes to the station','It goes to the station.',0],['the cake','which','my dad made','My dad made it.',1],['the film','which','won the Oscar','It won the Oscar.',0],['the shoes','which','are on the table','They are on the table.',0],['the app','which','we use in class','We use it in class.',1],['the dog','which','barks all night','It barks all night.',0],['the café','where','we met for the first time','We met there for the first time.',2],['the town','where','my grandma lives','My grandma lives there.',2],['the park','where','we play football','We play football there.',2],['the girl','whose','dad is a pilot','Her dad is a pilot.',3],['the boy','whose','bike was stolen','His bike was stolen.',3],['the singer','whose','songs I love','I love her songs.',3]];
+var RCF=[['This is ',''],['Do you know ','?'],['I like ',''],['Have you seen ','?'],['Where is ','?'],['I can\'t find ','']];
+function rcSent(f,c,pro){var np=c[0];if(f[0]==='Where is '||f[0]==='I can\'t find ')np=c[0];return f[0]+np+' '+pro+(pro?' ':'')+c[2]+(f[1]||'.');}
+var N08={
+ s1:function(){var c=rnd(RCL),f=rnd(RCF);return mc(rcSent(f,c,G),c[1],['who','which','where','whose'].filter(function(x){return x!==c[1];}),'Person → who · Ding/Tier → which · Ort → where · Besitz (sein/ihr …) → whose');},
+ s2:function(){var c=rnd(RCL),f=rnd(RCF);if(Math.random()<.65){var acc=[c[1]];if(c[1]==='who'||c[1]==='which')acc.push('that');return gap(rcSent(f,c,G),acc,'who / which / where / whose – bei who und which geht auch that');}
+  var cc=rnd(RCL.filter(function(x){return x[4]<2;}));return mc('Can you leave out the relative pronoun?<br><i>'+rcSent(rnd(RCF),cc,'('+cc[1]+')')+'</i>',cc[4]?'Yes':'No',[cc[4]?'No':'Yes'],'Weglassen geht nur, wenn direkt danach ein neues Subjekt kommt (I, we, my dad …).');},
+ s3:function(){var c=rnd(RCL),start=rnd(['This is ','I know ','That is ']);var full=start+c[0]+' '+c[1]+' '+c[2]+'.';var acc=[full];if(c[1]==='who'||c[1]==='which')acc.push(start+c[0]+' that '+c[2]+'.');if(c[4]===1)acc.push(start+c[0]+' '+c[2]+'.');
+  if(Math.random()<.35){var ws=(start+c[0]+' '+c[1]+' '+c[2]).split(' ').filter(function(x){return x;});return order(ws,ws.join(' '),'Nomen + Relativpronomen + Rest');}
+  return gap('Combine the sentences:<br><i>'+start+c[0]+'. '+c[3]+'</i><br>→ '+G,acc,'Den zweiten Satz mit who / which / where / whose anhängen – he/she/it/him/her/there/his fällt weg!');}};
+
+/* ---------- G09: If-Sätze ---------- */
+/* Bedingung: [Grund, 3. Pers., Past, 3. Form, Rest] · Folge: [Grund, Past-Form(egal), 3. Form, Rest] */
+var IFS=[[['study','studies','studied','studied','hard'],['pass','passed','passed','the test']],[['miss','misses','missed','missed','the bus'],['be','was','been','late']],[['eat','eats','ate','eaten','too much'],['feel','felt','felt','sick']],[['save','saves','saved','saved','money'],['buy','bought','bought','a new bike']],[['get','gets','got','got','up early'],['catch','caught','caught','the train']],[['practise','practises','practised','practised','more'],['win','won','won','the match']],[['take','takes','took','taken','the map'],['find','found','found','the way']],[['ask','asks','asked','asked','the teacher'],['understand','understood','understood','the task']],[['go','goes','went','gone','to bed early'],['feel','felt','felt','better']],[['train','trains','trained','trained','harder'],['run','ran','run','faster']],[['read','reads','read','read','the instructions'],['know','knew','known','what to do']],[['leave','leaves','left','left','now'],['arrive','arrived','arrived','on time']],[['look','looks','looked','looked','outside'],['see','saw','seen','the rainbow']],[['tidy','tidies','tidied','tidied','the room'],['find','found','found','the keys']]];
+var SBI=SB.filter(function(s){return ['I','You','He','She','We','They','Lisa','Tom and Ben'].indexOf(s[0])>=0;});
+function ifs(){var s=rnd(SBI),x=rnd(IFS);var sub=pron(s);
+ return {s:s,sub:sub,c:x[0],r:x[1],S:sbj(s),c1:(s[1]===3?x[0][1]:x[0][0])+' '+x[0][4],c2:x[0][2]+' '+x[0][4],c3:'had '+x[0][3]+' '+x[0][4],r1:'will '+x[1][0]+' '+x[1][3],r2:'would '+x[1][0]+' '+x[1][3],r3:'would have '+x[1][2]+' '+x[1][3]};}
+var N09={
+ s1:function(){var f=ifs(),r=Math.random();
+  if(r<.5)return mc('If '+f.S+' '+f.c1+', '+f.sub+' '+G+'.',f.r1,[f.r2,f.r[0]+' '+f.r[3],f.r3],'Typ I: If + simple present, … will + Grundform');
+  return mc('If '+f.S+' '+f.c2+', '+f.sub+' '+G+'.',f.r2,[f.r1,f.r3,f.r[1]+' '+f.r[3]],'Typ II: If + simple past, … would + Grundform');},
+ s2:function(){var f=ifs(),r=Math.random(),rv=f.r[0];
+  if(r<.3)return gap('(Typ I) If '+f.S+' '+G+' ('+f.c[0]+') '+f.c[4]+', '+f.sub+' '+f.r1+'.',[f.s[1]===3?f.c[1]:f.c[0]],'Im If-Teil von Typ I: simple present (he/she → -s)');
+  if(r<.5)return gap('(Typ I) If '+f.S+' '+f.c1+', '+f.sub+' '+G+' ('+rv+') '+f.r[3]+'.',['will '+rv],'Typ I: … will + Grundform');
+  if(r<.75)return gap('(Typ II) If '+f.S+' '+G+' ('+f.c[0]+') '+f.c[4]+', '+f.sub+' '+f.r2+'.',[f.c[2]],'Im If-Teil von Typ II: simple past');
+  return gap('(Typ II) If '+f.S+' '+f.c2+', '+f.sub+' '+G+' ('+rv+') '+f.r[3]+'.',['would '+rv],'Typ II: … would + Grundform');},
+ s3:function(){var f=ifs(),r=Math.random(),rv=f.r[0];
+  if(r<.35)return gap('(Typ III) If '+f.S+' '+G+' ('+f.c[0]+') '+f.c[4]+', '+f.sub+' '+f.r3+'.',['had '+f.c[3]],'Typ III: If + had + 3. Form');
+  if(r<.7)return gap('(Typ III) If '+f.S+' '+f.c3+', '+f.sub+' '+G+' ('+rv+') '+f.r[3]+'.',['would have '+f.r[2]],'Typ III: … would have + 3. Form');
+  var t=rnd([['I',f.c1,f.r1],['II',f.c2,f.r2],['III',f.c3,f.r3]]);return gap('Write a <b>Typ '+t[0]+'</b> sentence:<br>'+f.S+' / '+f.c[0]+' '+f.c[4]+' → '+f.r[0]+' '+f.r[3]+'<br>→ '+G,['If '+f.S+' '+t[1]+', '+f.sub+' '+t[2]+'.','If '+f.S+' '+t[1]+' '+f.sub+' '+t[2]+'.'],'I: present / will · II: past / would · III: had + 3. Form / would have + 3. Form');}};
+
+/* ---------- G10: Past progressive & past perfect ---------- */
+var EVT=[['the phone','ring','rang','','ringing'],['it','start','started','to rain','starting'],['the lights','go','went','out','going'],['the dog','bark','barked','loudly','barking'],['Mum','come','came','home','coming'],['the bell','ring','rang','','ringing'],['somebody','knock','knocked','at the door','knocking'],['the fire alarm','go','went','off','going']];
+function evS(e,form){return e[0]+' '+form+(e[3]?' '+e[3]:'');}
+var N10={
+ s1:function(){var s=rnd(SB),v=rnd(VB),e=rnd(EVT);if(Math.random()<.6)return mc(sbj(s,1)+' '+G+' '+v[4]+' '+obj(v,s)+' when '+evS(e,e[2])+'.',beW(s),[beW(s)==='was'?'were':'was',beP(s),'did'],'Past progressive: was / were + -ing. I/he/she/it → was');
+  return mc('While '+sbj(s)+' '+beW(s)+' '+v[4]+' '+obj(v,s)+', '+evS(e,G)+'.',e[2],['was '+e[4],e[1],'had '+e[1]],'Die kurze Handlung, die dazwischenkommt → simple past');},
+ s2:function(){var s=rnd(SB),v=rnd(VB),e=rnd(EVT);if(Math.random()<.6)return gap(sbj(s,1)+' '+G+' ('+v[0]+') '+obj(v,s)+' when '+evS(e,e[2])+'.',[beW(s)+' '+v[4]],'Die längere Handlung im Hintergrund → was / were + -ing');
+  return gap('While '+sbj(s)+' '+beW(s)+' '+v[4]+' '+obj(v,s)+', '+e[0]+' '+G+' ('+e[1]+')'+(e[3]?' '+e[3]:'')+'.',[e[2]],'Die kurze Handlung → simple past');},
+ s3:function(){var s=rnd(SB),v=rnd(VB),r=Math.random();
+  if(r<.4)return gap('After '+sbj(s)+' '+G+' ('+v[0]+') '+obj(v,s)+', '+pron(s)+' went home.',['had '+v[3]],'Was zuerst passiert ist → past perfect: had + 3. Form');
+  if(r<.75)return gap('By the time I arrived, '+sbj(s)+' '+G+' already ('+v[0]+') '+obj(v,s)+'.',['had already '+v[3],'had '+v[3]],'Vorher abgeschlossen → had (already) + 3. Form');
+  var e=rnd(EVT.filter(function(q){return !(q[0]==='Mum'&&s[0]==='My mum');}));return gap('When '+evS(e,e[2])+', '+sbj(s)+' '+G+' ('+v[0]+') '+obj(v,s)+'. <i>(Hintergrund)</i>',[beW(s)+' '+v[4]],'Hintergrund-Handlung → was / were + -ing');}};
+
+/* ---------- G11: Passiv ---------- */
+/* [Verb (aus VB), Objekt Singular, Objekt Plural] */
+var PO=[['clean','the kitchen','the windows'],['cook','dinner','the vegetables'],['write','the email','the letters'],['eat','the pizza','the cookies'],['build','the house','the bridges'],['sell','the bike','the old toys'],['wash','the car','the dishes'],['make','the cake','the sandwiches'],['take','the photo','the photos'],['open','the window','the doors'],['read','the book','the comics'],['buy','the bread','the tickets'],['paint','the fence','the walls'],['feed','the cat','the horses'],['carry','the box','the boxes']];
+function vbOf(b){return VB.filter(function(v){return v[0]===b;})[0];}
+function pas(){var p=rnd(PO),v=vbOf(p[0]),pl=Math.random()<.5;return {v:v,o:pl?p[2]:p[1],pl:pl,O:cap(pl?p[2]:p[1])};}
+var N11={
+ s1:function(){var x=pas(),past=Math.random()<.5,t=past?rnd(TPAST):rnd(TPRES);var right=past?(x.pl?'were':'was'):(x.pl?'are':'is');
+  return mc(x.O+' '+G+' '+x.v[3]+' '+t+'.',right,['is','are','was','were'].filter(function(y){return y!==right;}),'Passiv: be + 3. Form. Einzahl → is/was · Mehrzahl → are/were');},
+ s2:function(){var x=pas(),r=Math.random();
+  if(r<.35){var t=rnd(TPRES);return gap(x.O+' '+G+' ('+x.v[0]+') '+t+'.',[(x.pl?'are ':'is ')+x.v[3]],'Present passive: am / is / are + 3. Form');}
+  if(r<.7){var t2=rnd(TPAST);return gap(x.O+' '+G+' ('+x.v[0]+') '+t2+'.',[(x.pl?'were ':'was ')+x.v[3]],'Past passive: was / were + 3. Form');}
+  if(r<.85)return gap(x.O+' '+G+' ('+x.v[0]+') '+rnd(TFUT)+'.',['will be '+x.v[3]],'Future passive: will be + 3. Form');
+  return gap(x.O+' '+G+' just ('+x.v[0]+').',[(x.pl?'have ':'has ')+'just been '+x.v[3],(x.pl?'have ':'has ')+'been '+x.v[3]],'Present perfect passive: has / have been + 3. Form');},
+ s3:function(){var x=pas(),s=rnd(SB.filter(function(y){return ['I','You','We','They','He','She'].indexOf(y[0])<0;})),r=Math.random(),ag='by '+lcSubj(s[0]);
+  if(r<.5){var t=rnd(TPAST);return gap('Make it passive:<br>'+s[0]+' '+x.v[2]+' '+x.o+' '+t+'.<br>→ '+x.O+' '+G+' '+ag+' '+t+'.',[(x.pl?'were ':'was ')+x.v[3]],'Objekt nach vorne, was/were + 3. Form, by + Täter');}
+  if(r<.8){var t2=rnd(TPRES);return gap('Make it passive:<br>'+s[0]+' '+pres(s,x.v)+' '+x.o+' '+t2+'.<br>→ '+G,[x.O+(x.pl?' are ':' is ')+x.v[3]+' '+ag+' '+t2+'.'],'Objekt + is/are + 3. Form + by …');}
+  return gap('Make it passive:<br>'+s[0]+' will '+x.v[0]+' '+x.o+' '+rnd(TFUT).replace(/^/,'')+'.<br>→ '+x.O+' '+G+' '+ag+' …',['will be '+x.v[3]],'will be + 3. Form');}};
+
+/* ---------- G12: Indirekte Rede ---------- */
+var SPK=[['Tom','he','his'],['Lisa','she','her'],['Jamal','he','his'],['My sister','she','her']];
+var N12={
+ rep:function(){var p=rnd(SPK),v=rnd(VB),o=v[5]==='their grandma'?'my grandma':v[5],o2=o.replace(/^my /,p[2]+' '),k=Math.floor(Math.random()*6);
+  var d=[['I '+v[0]+' '+o+' every day.',p[1]+' '+v[2]+' '+o2+' every day',v[2],'simple present → simple past'],['I am '+v[4]+' '+o+'.',p[1]+' was '+v[4]+' '+o2,'was '+v[4],'am/is + -ing → was + -ing'],['I '+v[2]+' '+o+'.',p[1]+' had '+v[3]+' '+o2,'had '+v[3],'simple past → past perfect (had + 3. Form)'],['I will '+v[0]+' '+o+'.',p[1]+' would '+v[0]+' '+o2,'would '+v[0],'will → would'],['I can '+v[0]+' '+o+'.',p[1]+' could '+v[0]+' '+o2,'could '+v[0],'can → could'],['I have '+v[3]+' '+o+'.',p[1]+' had '+v[3]+' '+o2,'had '+v[3],'have + 3. Form → had + 3. Form']][k];
+  return {p:p,v:v,d:d,o2:o2};},
+ s1:function(){var x=N12.rep(),d=x.d,w=d[2].split(' ');var wrong=[w.length>1?w.slice(1).join(' '):x.v[1],d[2]==='was '+x.v[4]?'is '+x.v[4]:d[2].indexOf('would')===0?'will '+x.v[0]:d[2].indexOf('could')===0?'can '+x.v[0]:'has '+x.v[3]];if(d[2]===x.v[2])wrong=[x.v[1],'has '+x.v[3]];
+  return mc(x.p[0]+': “'+d[0]+'”<br>→ '+x.p[0]+' said that '+d[1].replace(d[2],G)+'.',d[2],wrong,'Zeitform rückt eine Stufe zurück: '+d[3]);},
+ s2:function(){var x=N12.rep(),d=x.d,r=Math.random();
+  if(r<.7)return gap(x.p[0]+': “'+d[0]+'”<br>→ '+x.p[0]+' said that '+d[1].replace(d[2],G+' ('+x.v[0]+')')+'.',[d[2]],'Rückverschiebung: '+d[3]+' · I → '+x.p[1]);
+  var v=x.v,o=v[5]==='their grandma'?'your grandma':v[5];if(Math.random()<.5)return gap('Mum: “'+cap(v[0])+' '+o+'!”<br>→ Mum told me '+G+' '+o.replace('your ','my ')+'.',['to '+v[0]],'Aufforderung → told me to + Grundform');
+  return gap('Dad: “Don\'t '+v[0]+' '+o+'!”<br>→ Dad told me '+G+' '+o.replace('your ','my ')+'.',['not to '+v[0]],'Verbot → told me not to + Grundform');},
+ s3:function(){var p=rnd(SPK),v=rnd(VB),o=v[5]==='their grandma'?'your grandma':v[5],o2=o.replace('your ','my '),r=Math.random();
+  if(r<.35)return gap(p[0]+': “Do you '+v[0]+' '+o+'?”<br>→ '+p[0]+' asked me if I '+G+' ('+v[0]+') '+o2+'.',[v[2]],'Ja/Nein-Frage → asked if … + Rückverschiebung (present → past)');
+  if(r<.65){var wq=rnd(['Where','When','Why','How often']);return gap(p[0]+': “'+wq+' do you '+v[0]+' '+o+'?”<br>→ '+p[0]+' asked me '+G+' '+o2+'.',[wq.toLowerCase()+' I '+v[2]],'Fragewort + Subjekt + Verb (keine Frage-Umstellung, kein do!) + Rückverschiebung');}
+  if(r<.85)return gap(p[0]+': “Did you '+v[0]+' '+o+'?”<br>→ '+p[0]+' asked me if I '+G+' ('+v[0]+') '+o2+'.',['had '+v[3]],'simple past → past perfect: had + 3. Form');
+  return gap(p[0]+': “I will '+v[0]+' '+o.replace('your ','my ')+' tomorrow.”<br>→ '+p[0]+' said that '+p[1]+' '+G+' '+o.replace('your ',p[2]+' ')+' the next day.',['would '+v[0]],'will → would · tomorrow → the next day');}};
+
+/* Einbauen: alte Aufgaben bleiben, neue Satzbaukästen kommen dazu */
+[['g01',N01,.3],['g05',N05,.3],['g07',N07,.3],['g08',N08,.35],['g09',N09,.3],['g10',N10,.3],['g11',N11,.3],['g12',N12,.3]].forEach(function(x){var g=GEN[x[0]],n=x[1];g[0]=mix(g[0],n.s1,x[2]);g[1]=mix(g[1],n.s2,x[2]);g[2]=mix(g[2],n.s3,x[2]);});
+window.__N0={N01:N01,N05:N05,N07:N07,N08:N08,N09:N09,N10:N10,N11:N11,N12:N12};
+
 function $(id){return document.getElementById(id);}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 var SAVEKEY='grammar-island-v2';
 var SHIRTS=['#e4572e','#1fa2c4','#3aa655','#ffb703','#7b4fa0','#ff6fae','#10324a','#f2f2f2'];
-var SKINS=['#f6d2b4','#e0ac85','#b97a52','#7a4a2c'];
+var SKINS=['#f6d2b4','#e0ac85','#b97a52','#7a4a2c','#fbe3d0','#d9a57a','#8a5a3a','#4a2c18'];
+var HSTY=[['short','Kurz'],['spiky','Stachel'],['long','Lang'],['ponytail','Zopf'],['bun','Dutt'],['curly','Locken'],['afro','Afro'],['buzz','Ganz kurz']];
+var HAIRC=['#3a2a1a','#1a1a1a','#7a4a28','#c46a2a','#e8c86a','#a7a7a7','#ff6fae','#1fa2c4'];
+var PANTS=['#2a4a7a','#2b2b33','#5a6470','#6b7a3a','#c9b98f','#e4572e','#7b4fa0','#1fa2c4'];
+var SHOES=['#2b2b33','#ffffff','#e4572e','#ffb703'];
+var GLAS=[['','Nichts'],['glasses','👓 Brille'],['sun','🕶️ Sonnenbrille'],['phones','🎧 Kopfhörer']];
 var STAGE_AT=[0,1,2,4,7,12,20,30];
 var STAGE_NAME=['Zelt','Holzhütte','Steinhaus','Haus mit Garten','Haus mit Turm','Kleine Burg','Burg mit Türmen','Große Goldburg'];
 /* Shop: bit = Position im Besitz-Feld */
@@ -480,7 +648,7 @@ var SHOP=[
  {id:'tree',bit:13,cat:'deco',icon:'🌳',name:'Riesenbaum',price:70},
  {id:'chest',bit:14,cat:'deco',icon:'💰',name:'Schatztruhe',price:120},
  {id:'rainbow',bit:15,cat:'deco',icon:'🌈',name:'Regenbogen',price:200}];
-var S={name:'',shirt:0,skin:0,flags:[0,0,0,0,0,0,0,0,0,0,0,0],coins:0,tickets:0,own:0,pet:0,hat:0};
+var S={name:'',shirt:0,skin:0,hs:0,hair:0,pants:0,shoes:0,glas:0,flags:[0,0,0,0,0,0,0,0,0,0,0,0],coins:0,tickets:0,own:0,pet:0,hat:0};
 function owns(it){return (S.own>>it.bit)&1;}
 
 /* ================= SPEICHER-CODE ================= */
@@ -490,15 +658,21 @@ function fnv(t){var h=2166136261;for(var i=0;i<t.length;i++){h^=t.charCodeAt(i);
 function bitsOf(v,n){var o=[];for(var i=n-1;i>=0;i--)o.push(Math.floor(v/Math.pow(2,i))%2);return o;}
 function numOf(b){var v=0;for(var i=0;i<b.length;i++)v=v*2+b[i];return v;}
 function dataBits(){var b=[];S.flags.forEach(function(f){b=b.concat(bitsOf(f,2));});
- return b.concat(bitsOf(Math.min(1023,S.coins),10),bitsOf(S.shirt,3),bitsOf(S.skin,2),bitsOf(Math.min(15,S.tickets),4),bitsOf(S.own,16),bitsOf(S.pet,2),bitsOf(S.hat,2));}
-function makeCode(){var np=namePart(S.name),b=dataBits();var ck=fnv(np+'|'+b.join('')+'|GrammarIsland2')%4096;b=b.concat(bitsOf(ck,12));
- var t='';for(var i=0;i<75;i+=5)t+=ALPH[numOf(b.slice(i,i+5))];return np+'-'+t.slice(0,5)+'-'+t.slice(5,10)+'-'+t.slice(10);}
-function readCode(c){c=String(c||'').toUpperCase().replace(/\s+/g,'').replace(/[–—_.]/g,'-');var m=c.match(/^([A-Z]{1,8})-?([2-9A-Z]{5})-?([2-9A-Z]{5})-?([2-9A-Z]{5})$/);if(!m)return null;
+ return b.concat(bitsOf(Math.min(1023,S.coins),10),bitsOf(S.shirt,3),bitsOf(S.skin%4,2),bitsOf(Math.min(15,S.tickets),4),bitsOf(S.own,16),bitsOf(S.pet,2),bitsOf(S.hat,2),
+  bitsOf(S.skin>3?1:0,1),bitsOf(S.hs||0,3),bitsOf(S.hair||0,3),bitsOf(S.pants||0,3),bitsOf(S.shoes||0,2),bitsOf(S.glas||0,2));}
+function makeCode(){var np=namePart(S.name),b=dataBits();var ck=fnv(np+'|'+b.join('')+'|GrammarIsland3')%4096;b=b.concat(bitsOf(ck,12),[0,0,0,0,0,0,0,0,0,0,0]);
+ var t='';for(var i=0;i<100;i+=5)t+=ALPH[numOf(b.slice(i,i+5))];return np+'-'+t.slice(0,5)+'-'+t.slice(5,10)+'-'+t.slice(10,15)+'-'+t.slice(15);}
+function readCode(c){c=String(c||'').toUpperCase().replace(/\s+/g,'').replace(/[–—_.]/g,'-');var m3=c.match(/^([A-Z]{1,8})-?([2-9A-Z]{5})-?([2-9A-Z]{5})-?([2-9A-Z]{5})-?([2-9A-Z]{5})$/);if(m3){var r3=readCode3(m3);if(r3)return r3;}var m=c.match(/^([A-Z]{1,8})-?([2-9A-Z]{5})-?([2-9A-Z]{5})-?([2-9A-Z]{5})$/);if(!m)return null;
  var np=m[1],t=m[2]+m[3]+m[4],b=[];for(var i=0;i<15;i++){var k=ALPH.indexOf(t[i]);if(k<0)return null;b=b.concat(bitsOf(k,5));}
  var data=b.slice(0,63),ck=numOf(b.slice(63));if(fnv(np+'|'+data.join('')+'|GrammarIsland2')%4096!==ck)return null;
  var o={flags:[],name:np.charAt(0)+np.slice(1).toLowerCase()};for(var j=0;j<12;j++)o.flags.push(numOf(data.slice(j*2,j*2+2)));
- o.coins=numOf(data.slice(24,34));o.shirt=numOf(data.slice(34,37));o.skin=numOf(data.slice(37,39));o.tickets=numOf(data.slice(39,43));o.own=numOf(data.slice(43,59));o.pet=numOf(data.slice(59,61));o.hat=numOf(data.slice(61,63));return o;}
-function applyLoaded(o,name){S.name=name||o.name;S.flags=o.flags;S.coins=o.coins;S.shirt=o.shirt;S.skin=o.skin;S.tickets=o.tickets;S.own=o.own;S.pet=o.pet;S.hat=o.hat;}
+ o.coins=numOf(data.slice(24,34));o.shirt=numOf(data.slice(34,37));o.skin=numOf(data.slice(37,39));o.tickets=numOf(data.slice(39,43));o.own=numOf(data.slice(43,59));o.pet=numOf(data.slice(59,61));o.hat=numOf(data.slice(61,63));o.hs=0;o.hair=0;o.pants=0;o.shoes=0;o.glas=0;return o;}
+function readCode3(m){var np=m[1],t=m[2]+m[3]+m[4]+m[5],b=[];for(var i=0;i<20;i++){var k=ALPH.indexOf(t[i]);if(k<0)return null;b=b.concat(bitsOf(k,5));}
+ var data=b.slice(0,77),ck=numOf(b.slice(77,89));if(fnv(np+'|'+data.join('')+'|GrammarIsland3')%4096!==ck)return null;
+ var o={flags:[],name:np.charAt(0)+np.slice(1).toLowerCase()};for(var j=0;j<12;j++)o.flags.push(numOf(data.slice(j*2,j*2+2)));
+ o.coins=numOf(data.slice(24,34));o.shirt=numOf(data.slice(34,37));o.skin=numOf(data.slice(37,39))+4*data[63];o.tickets=numOf(data.slice(39,43));o.own=numOf(data.slice(43,59));o.pet=numOf(data.slice(59,61));o.hat=numOf(data.slice(61,63));
+ o.hs=numOf(data.slice(64,67));o.hair=numOf(data.slice(67,70));o.pants=numOf(data.slice(70,73));o.shoes=numOf(data.slice(73,75));o.glas=numOf(data.slice(75,77));return o;}
+function applyLoaded(o,name){S.name=name||o.name;S.flags=o.flags;S.coins=o.coins;S.shirt=o.shirt;S.skin=o.skin;S.tickets=o.tickets;S.own=o.own;S.pet=o.pet;S.hat=o.hat;S.hs=o.hs||0;S.hair=o.hair||0;S.pants=o.pants||0;S.shoes=o.shoes||0;S.glas=o.glas||0;}
 function save(){try{localStorage.setItem(SAVEKEY,JSON.stringify({code:makeCode(),name:S.name}));}catch(e){}}
 function totalFlags(){return S.flags.reduce(function(a,b){return a+b;},0);}
 function stage(){var f=totalFlags(),s=0;for(var i=0;i<STAGE_AT.length;i++)if(f>=STAGE_AT[i])s=i;return s;}
@@ -551,7 +725,7 @@ Builder.prototype.box=function(x,y,z,w,h,d,col,top){var x0=x-w/2,x1=x+w/2,y0=y,y
  this.quad([x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0],-1,0,0,sh2);};
 Builder.prototype.mesh=function(){var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(this.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(this.n,3));g.setAttribute('color',new THREE.Float32BufferAttribute(this.c,3));return new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true}));};
 
-var LABELS=[],R3,scene,camera,PICK=[],NPCS=[],castleG=null,water=null,playerG=null,petG=null,petPos={x:0,z:0,y:1},view3=false,walkPh=0;
+var LABELS=[],R3,scene,camera,PICK=[],NPCS=[],castleG=null,water=null,playerG=null,petG=null,petPos={x:0,z:0,y:1},view3=true,walkPh=0;
 function tileTop(i,j){var k=BIO[i][j],r=Math.hypot(i+.5-CX,j+.5-CZ),R=islandR(Math.atan2(j+.5-CZ,i+.5-CX));
  if(r<RP)return ((i+j)%2)?'#c9c2b4':'#c1baac';
  if(PATH[i+','+j])return ((i+j)%2)?'#d8c69a':'#d2bf92';
@@ -608,10 +782,22 @@ function faceTex(skin){var c=document.createElement('canvas');c.width=c.height=3
 var MATS={};function M(c){return MATS[c]||(MATS[c]=new THREE.MeshLambertMaterial({color:c}));}
 function part(g,w,h,d,c,x,y,z){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),Array.isArray(c)?c:M(c));m.position.set(x,y,z);g.add(m);return m;}
 var LOOKS=[['#f6d2b4','#3a2a1a','#e4572e','#2a4a7a'],['#e0ac85','#6b3d1f','#1fa2c4','#3a3a3a'],['#b97a52','#1a1a1a','#3aa655','#5a3a2a'],['#7a4a2c','#1a1a1a','#ffb703','#2a2a4a'],['#f6d2b4','#d9a441','#7b4fa0','#2a4a7a'],['#e0ac85','#2a1a10','#ff6fae','#4a4a4a']];
-function blocky(look,parts){var g=new THREE.Group();var skin=look[0],hair=look[1],shirt=look[2],pants=look[3];
+function blocky(look,parts){var g=new THREE.Group();var skin=look[0],hair=look[1],shirt=look[2],pants=look[3],X=look[4]||{};
  var l1=part(g,.22,.7,.24,pants,-.13,.35,0),l2=part(g,.22,.7,.24,pants,.13,.35,0);l1.geometry.translate(0,-.35,0);l1.position.y=.7;l2.geometry.translate(0,-.35,0);l2.position.y=.7;
+ if(X.shoes){[l1,l2].forEach(function(l){var sh=new THREE.Mesh(new THREE.BoxGeometry(.24,.1,.3),M(X.shoes));sh.position.set(0,-.65,.03);l.add(sh);});}
  part(g,.56,.62,.3,shirt,0,1.01,0);var a1=part(g,.18,.58,.2,shirt,-.38,1.02,0),a2=part(g,.18,.58,.2,shirt,.38,1.02,0);
- var fm=new THREE.MeshLambertMaterial({map:faceTex(skin)});var sm=M(skin);part(g,.5,.5,.5,[sm,sm,sm,sm,fm,sm],0,1.58,0);part(g,.54,.14,.54,hair,0,1.86,0);part(g,.54,.3,.12,hair,0,1.7,-.22);
+ var fm=new THREE.MeshLambertMaterial({map:faceTex(skin)});var sm=M(skin);part(g,.5,.5,.5,[sm,sm,sm,sm,fm,sm],0,1.58,0);var hs=X.hs||'short';
+ if(hs==='buzz')part(g,.52,.05,.52,hair,0,1.845,0);
+ else if(hs==='afro'){part(g,.74,.44,.72,hair,0,1.86,-.04);part(g,.1,.34,.56,hair,-.32,1.62,-.06);part(g,.1,.34,.56,hair,.32,1.62,-.06);part(g,.62,.4,.1,hair,0,1.62,-.3);}
+ else{part(g,hs==='curly'?.6:.54,hs==='curly'?.2:.14,hs==='curly'?.6:.54,hair,0,hs==='curly'?1.88:1.86,0);part(g,.54,.3,.12,hair,0,1.7,-.22);
+  if(hs==='spiky')[-.18,-.06,.06,.18].forEach(function(x,i){part(g,.1,.14,.1,hair,x,1.99,i%2?.08:-.08);});
+  if(hs==='long'){part(g,.54,.62,.12,hair,0,1.52,-.24);part(g,.08,.5,.42,hair,-.27,1.6,-.04);part(g,.08,.5,.42,hair,.27,1.6,-.04);}
+  if(hs==='ponytail')part(g,.14,.42,.14,hair,0,1.52,-.34);
+  if(hs==='bun')part(g,.24,.2,.24,hair,0,2.0,-.08);
+  if(hs==='curly'){part(g,.1,.3,.5,hair,-.29,1.7,-.02);part(g,.1,.3,.5,hair,.29,1.7,-.02);}}
+ if(X.glas==='glasses'){part(g,.44,.03,.02,'#1a1a1a',0,1.68,.26);part(g,.16,.12,.02,'#1a1a1a',-.11,1.62,.26).material=new THREE.MeshLambertMaterial({color:'#1a1a1a',transparent:true,opacity:.35});part(g,.16,.12,.02,'#1a1a1a',.11,1.62,.26).material=new THREE.MeshLambertMaterial({color:'#1a1a1a',transparent:true,opacity:.35});}
+ if(X.glas==='sun'){part(g,.44,.12,.03,'#111111',0,1.63,.26);}
+ if(X.glas==='phones'){part(g,.6,.06,.12,'#1a1a1a',0,1.9,0);part(g,.08,.18,.18,'#1a1a1a',-.29,1.6,0);part(g,.08,.18,.18,'#1a1a1a',.29,1.6,0);}
  if(parts){parts.l1=l1;parts.l2=l2;parts.a1=a1;parts.a2=a2;}return g;}
 function buildNPCs(){AREAS.forEach(function(a,k){var p=NPCPOS[k];var g=blocky(LOOKS[k%LOOKS.length]);g.position.set(p[0],hAt(p[0],p[1]),p[1]);scene.add(g);
   g.traverse(function(o){if(o.isMesh){o.userData.npc=k;PICK.push(o);}});
@@ -660,10 +846,10 @@ function buildCastle(){if(castleG)scene.remove(castleG);castleG=new THREE.Group(
  for(var di=-3;di<=2;di++)for(var dj=-3;dj<=2;dj++)SOLID[(CX+di)+','+(CZ+dj)]=1;}
 /* ---------- Spielerfigur, Haustier ---------- */
 var PP={};
-function buildPlayer(){if(playerG)scene.remove(playerG);PP={};playerG=blocky([SKINS[S.skin],'#3a2a1a',SHIRTS[S.shirt],'#2a4a7a'],PP);
- if(S.hat===1){part(playerG,.56,.16,.56,'#e4572e',0,1.9,0);part(playerG,.4,.06,.3,'#e4572e',0,1.86,.38);}
- if(S.hat===2){part(playerG,.8,.1,.6,'#1a1a1a',0,1.88,0);part(playerG,.5,.3,.5,'#1a1a1a',0,2.0,0);part(playerG,.15,.12,.05,'#ffffff',0,2.02,.26);}
- if(S.hat===3){part(playerG,.56,.22,.56,'#ffd166',0,1.95,0);[[-.2,-.2],[.2,-.2],[-.2,.2],[.2,.2]].forEach(function(o){part(playerG,.1,.16,.1,'#ffd166',o[0],2.12,o[1]);});part(playerG,.1,.1,.06,'#e4572e',0,1.98,.28);}
+function buildPlayer(){if(playerG)scene.remove(playerG);PP={};playerG=blocky(myLook(),PP);var hy=S.hs===6?.14:S.hs===4?.06:0;
+ if(S.hat===1){part(playerG,.56,.16,.56,'#e4572e',0,1.9+hy,0);part(playerG,.4,.06,.3,'#e4572e',0,1.86+hy,.38);}
+ if(S.hat===2){part(playerG,.8,.1,.6,'#1a1a1a',0,1.88+hy,0);part(playerG,.5,.3,.5,'#1a1a1a',0,2.0+hy,0);part(playerG,.15,.12,.05,'#ffffff',0,2.02+hy,.26);}
+ if(S.hat===3){part(playerG,.56,.22,.56,'#ffd166',0,1.95+hy,0);[[-.2,-.2],[.2,-.2],[-.2,.2],[.2,.2]].forEach(function(o){part(playerG,.1,.16,.1,'#ffd166',o[0],2.12+hy,o[1]);});part(playerG,.1,.1,.06,'#e4572e',0,1.98+hy,.28);}
  var capeOwned=false;SHOP.forEach(function(it){if(it.id==='cape'&&owns(it))capeOwned=true;});
  if(capeOwned){var cp=part(playerG,.6,.95,.05,'#c1121f',0,.9,-.2);cp.rotation.x=-.12;}
  playerG.visible=view3;scene.add(playerG);
@@ -748,7 +934,7 @@ function setupInput(){
  cv.addEventListener('pointercancel',function(){look=null;});
  $('talk').onclick=function(){if(nearNPC!==null)interact(nearNPC);};
  $('bGo').onclick=function(){walkTo(rec(),true);toast('🧭 Auf zu '+AREAS[rec()].npc+'!');};
- $('bHome').onclick=function(){auto={x:CX+.5,z:CZ+6,k:-1,talk:false,stuck:0};};$('bHelp').onclick=function(){showIntro(0);};
+ $('bHome').onclick=function(){auto={x:CX+.5,z:CZ+6,k:-1,talk:false,stuck:0};};$('bFig').onclick=openFig;$('bHelp').onclick=function(){showIntro(0);};
  $('bView').onclick=function(){view3=!view3;$('bView').textContent=view3?'👁️':'🎥';toast(view3?'Ansicht von hinten – du siehst deine Figur':'Ansicht aus deinen Augen');};
  $('bPass').onclick=showPass;$('bCode').onclick=showCode;}
 var ray=null;
@@ -779,6 +965,7 @@ var RD=null;
 function startRound(k,l){var gen=GEN[AREAS[k].id][l-1],ts=[],seen={},guard=0;while(ts.length<8&&guard<300){guard++;var t=gen();if(!t||seen[t.key])continue;seen[t.key]=1;ts.push(t);}
  RD={k:k,l:l,ts:ts,i:0,pts:0,res:[],tries:0};showTask();}
 function norm(s){s=String(s||'').toLowerCase().replace(/[’‘´`]/g,"'").replace(/[“”„]/g,'"').replace(/\s+/g,' ').trim().replace(/\s*([?.!,])\s*$/,'').replace(/\s+\?/g,'?');
+ s=s.replace(/,/g,' ').replace(/\b(do|does|did|is|are|was|were|has|have|had|could|should|would|must|need)nt\b/g,"$1n't").replace(/\bwont\b/g,"won't").replace(/\bcant\b/g,"can't");
  s=s.replace(/\bcan't\b/g,'cannot').replace(/\bcan not\b/g,'cannot').replace(/\bwon't\b/g,'will not').replace(/\b([a-z]+)n't\b/g,'$1 not');
  s=s.replace(/\bi'm\b/g,'i am').replace(/(^|\s)'m\b/g,' am').replace(/\b(i|you|we|they|he|she|it)'ll\b/g,'$1 will').replace(/(^|\s)'ll\b/g,' will').replace(/\b(i|you|we|they|he|she|it)'d\b/g,'$1 would').replace(/(^|\s)'d\b/g,' would');return s.replace(/\s+/g,' ').trim();}
 function isRight(t,v){var n=norm(v);return t.a.some(function(a){return norm(a)===n;});}
@@ -832,7 +1019,7 @@ function openShop(cat){auto=null;var c=$('dlgC');var h=head('🛒','Shop','🪙 
  c.innerHTML=h;ov('dlg',true);c.scrollTop=0;bindClose();
  Array.prototype.forEach.call(c.querySelectorAll('[data-c]'),function(b){b.onclick=function(){openShop(b.getAttribute('data-c'));};});
  Array.prototype.forEach.call(c.querySelectorAll('[data-buy]'),function(b){b.onclick=function(){var it=SHOP.filter(function(x){return x.id===b.getAttribute('data-buy');})[0];if(S.coins<it.price)return;S.coins-=it.price;S.own|=(1<<it.bit);if(it.pet)S.pet=it.pet;if(it.hat)S.hat=it.hat;
-  save();hud();if(it.cat==='deco')buildCastle();else buildPlayer();toast(it.icon+' '+it.name+' gekauft!'+(it.cat==='deco'?' Schau an deiner Burg!':(it.pet?'':' Tipp: 🎥 oben = Ansicht von hinten')));openShop(cat);};});
+  save();hud();if(it.cat==='deco')buildCastle();else buildPlayer();toast(it.icon+' '+it.name+' gekauft!'+(it.cat==='deco'?' Schau an deiner Burg!':(it.pet?'':' Tipp: 👁️ oben = Ansicht wechseln')));openShop(cat);};});
  Array.prototype.forEach.call(c.querySelectorAll('[data-eq]'),function(b){b.onclick=function(){var it=SHOP.filter(function(x){return x.id===b.getAttribute('data-eq');})[0];if(it.pet)S.pet=S.pet===it.pet?0:it.pet;if(it.hat)S.hat=S.hat===it.hat?0:it.hat;save();buildPlayer();openShop(cat);};});}
 
 /* ---------- Pass, Code ---------- */
@@ -1093,7 +1280,7 @@ function mapSVG(){var o='<svg viewBox="-110 -110 220 220" style="width:100%;max-
 var INTRO=[
  function(){return '<h2>🏝️ Willkommen auf Grammar Island!</h2><p>Die Insel hat <b>12 Bereiche</b> – jeder steht für ein Grammatik-Thema. In jedem Bereich wartet eine Person mit Aufgaben auf dich.</p>'+mapSVG()+'<p class="muted" style="text-align:center">In der Mitte: <b>dein Bauplatz 🏰</b>, die <b>Arcade 🎮</b> und der <b>Shop 🛒</b>.</p>';},
  function(){var h='<h2>📚 Die 12 Bereiche</h2><div style="-webkit-columns:2;columns:2;-webkit-column-gap:12px;column-gap:12px">';AREAS.forEach(function(a){h+='<p style="margin:3px 0;font-size:15px;-webkit-column-break-inside:avoid;break-inside:avoid">'+a.icon+' <b>G'+a.n+'</b> '+a.de+'</p>';});return h+'</div><p>Jeder Bereich hat <b>3 Stufen</b>: ★ Basis · ★★ Aufbau · ★★★ Profi. Eine Runde hat 8 Aufgaben – mit <b>6 Punkten</b> bekommst du eine <b>Flagge 🏳️</b>.</p><p class="muted">💡 Tipp, 📘 Wissen und 🔊 Vorlesen helfen dir bei jeder Aufgabe.</p>';},
- function(){return '<h2>🕹️ So bewegst du dich</h2><p>🔴 <b>Joystick links</b>: laufen<br>👆 <b>Rechts wischen</b>: umschauen<br>🧑 <b>Person antippen</b>: du läufst von allein hin<br>⤒ <b>Jump</b>: springen (auf Berge!)<br>🧭 <b>Kompass</b>: führt dich zum nächsten empfohlenen Bereich<br>🎥 <b>Ansicht</b>: deine Figur von hinten sehen<br>📋 <b>Inselpass</b>: alle Bereiche und deine Sterne</p>';},
+ function(){return '<h2>🕹️ So bewegst du dich</h2><p>🔴 <b>Joystick links</b>: laufen<br>👆 <b>Rechts wischen</b>: umschauen<br>🧑 <b>Person antippen</b>: du läufst von allein hin<br>⤒ <b>Jump</b>: springen (auf Berge!)<br>🧭 <b>Kompass</b>: führt dich zum nächsten empfohlenen Bereich<br>🎨 <b>Figur</b>: Frisur, Kleidung, Brille … jederzeit ändern<br>👁️ <b>Ansicht</b>: aus den Augen deiner Figur oder von hinten<br>📋 <b>Inselpass</b>: alle Bereiche und deine Sterne</p>';},
  function(){var h='<h2>🏰 Dein Bauplatz</h2><p>In der Mitte der Insel steht dein <b>Bauplatz</b>. Mit jeder Flagge 🏳️ wächst er:</p><div>';STAGE_NAME.forEach(function(n,i){h+='<span style="display:inline-block;margin:3px;padding:5px 9px;border-radius:10px;background:'+(i<=stage()?'#d7f2dc':'#f1ece2')+';font-weight:800;font-size:14px">'+n+' <span class="muted">'+STAGE_AT[i]+' 🏳️</span></span>';});
   return h+'</div><p>Am Bauplatz zeigt ein Schild, wie viele Flaggen bis zur nächsten Stufe fehlen. Wenn er wächst, gibt es eine kleine Feier 🎉. Mit dem 🏰-Knopf oben läufst du jederzeit hin.</p>';},
  function(){return '<h2>🪙 Münzen, 🛒 Shop &amp; 🎮 Arcade</h2><p><b>Münzen 🪙</b> bekommst du für richtige Antworten und neue Flaggen.<br>Im <b>Shop</b> kaufst du davon Haustiere 🐶, Hüte 👑, einen Umhang und Deko für deinen Bauplatz ⛲.</p><p>In der <b>Arcade</b>: <b>Glass Bridge</b> und <b>Gate Runner</b> üben Grammatik und bringen Münzen. <b>Tower Stack</b> kostet ein 🎟️ Ticket – Tickets gibt es für jede gewonnene Runde.</p>';},
@@ -1104,7 +1291,26 @@ function showIntro(i){var c=$('codeC');var dots='';for(var d=0;d<INTRO.length;d+
  if($('iGo'))$('iGo').onclick=function(){ov('codeOv',false);toast('Folge dem 🧭 zu '+AREAS[rec()].npc+'!');};}
 
 /* ================= START ================= */
-function swatches(){var a=$('swShirt'),b=$('swSkin');SHIRTS.forEach(function(c,i){var x=document.createElement('button');x.className='sw'+(i===S.shirt?' on':'');x.style.background=c;x.setAttribute('aria-label','Farbe '+(i+1));x.onclick=function(){S.shirt=i;Array.prototype.forEach.call(a.querySelectorAll('.sw'),function(y){y.className='sw';});x.className='sw on';};a.appendChild(x);});
+function myLook(L){L=L||S;return [SKINS[L.skin||0],HAIRC[L.hair||0],SHIRTS[L.shirt||0],PANTS[L.pants||0],{hs:HSTY[L.hs||0][0],shoes:SHOES[L.shoes||0],glas:GLAS[L.glas||0][0]}];}
+function figSVG(L){var sk=SKINS[L.skin||0],h=HAIRC[L.hair||0],hs=HSTY[L.hs||0][0],sh=SHIRTS[L.shirt||0],pa=PANTS[L.pants||0],so=SHOES[L.shoes||0],gl=GLAS[L.glas||0][0];
+ function R(x,y,w,hh,c){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+hh+'" fill="'+c+'"/>';}
+ var s='<svg viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg" aria-label="Deine Figur">';
+ if(hs==='long')s+=R(24,18,52,52,h);if(hs==='afro')s+=R(17,6,66,44,h);if(hs==='ponytail')s+=R(68,28,10,30,h);if(hs==='bun')s+=R(41,2,18,12,h);
+ s+=R(33,102,15,36,pa)+R(52,102,15,36,pa)+R(31,134,19,8,so)+R(50,134,19,8,so)+R(28,62,44,42,sh)+R(15,62,12,32,sh)+R(73,62,12,32,sh)+R(15,94,12,8,sk)+R(73,94,12,8,sk);
+ s+=R(28,18,44,44,sk);
+ if(hs==='buzz')s+=R(28,16,44,5,h);else if(hs==='afro')s+=R(22,10,56,14,h);else{s+=R(26,14,48,(hs==='curly'?14:11),h);if(hs==='curly')s+=R(22,16,8,20,h)+R(70,16,8,20,h);if(hs==='spiky'){for(var i=0;i<4;i++)s+='<polygon points="'+(28+i*11)+',15 '+(33+i*11)+',4 '+(38+i*11)+',15" fill="'+h+'"/>';}}
+ s+=R(36,34,6,8,'#10324a')+R(58,34,6,8,'#10324a')+R(37,35,2,2,'#fff')+R(59,35,2,2,'#fff')+R(42,50,16,3,'#a8452c');
+ if(gl==='glasses')s+='<rect x="32" y="31" width="14" height="13" fill="none" stroke="#1a1a1a" stroke-width="2.5"/><rect x="54" y="31" width="14" height="13" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>'+R(46,36,8,2,'#1a1a1a');
+ if(gl==='sun')s+=R(31,31,16,11,'#111')+R(53,31,16,11,'#111')+R(46,34,8,3,'#111');
+ if(gl==='phones')s+=R(26,10,48,4,'#1a1a1a')+R(20,30,8,16,'#1a1a1a')+R(72,30,8,16,'#1a1a1a');
+ return s+'</svg>';}
+function figEditor(box,onChange){var L=S;var rows=[['skin','Haut',SKINS],['hs','Frisur',HSTY],['hair','Haarfarbe',HAIRC],['shirt','T-Shirt',SHIRTS],['pants','Hose',PANTS],['shoes','Schuhe',SHOES],['glas','Extra',GLAS]];
+ box.innerHTML='<div class="fig"><div class="figPrev"></div><div class="figOpts">'+rows.map(function(r){return '<div class="swr"><b>'+r[1]+':</b>'+r[2].map(function(v,i){return Array.isArray(v)?'<button class="chipf" data-k="'+r[0]+'" data-v="'+i+'">'+v[1]+'</button>':'<button class="sw" data-k="'+r[0]+'" data-v="'+i+'" style="background:'+v+'" aria-label="'+r[1]+' '+(i+1)+'"></button>';}).join('')+'</div>';}).join('')+'<div class="swr"><button class="chipf" data-rnd="1">🎲 Zufall</button></div></div></div>';
+ function paint(){box.querySelector('.figPrev').innerHTML=figSVG(S);Array.prototype.forEach.call(box.querySelectorAll('[data-k]'),function(b){var on=String(S[b.dataset.k]||0)===b.dataset.v;b.className=(b.className.indexOf('chipf')>=0?'chipf':'sw')+(on?' on':'');});}
+ box.onclick=function(e){var b=e.target.closest?e.target.closest('button'):null;if(!b)return;if(b.dataset.rnd){rows.forEach(function(r){S[r[0]]=Math.floor(Math.random()*r[2].length);});}else if(b.dataset.k){S[b.dataset.k]=+b.dataset.v;}else return;paint();if(onChange)onChange();};paint();}
+function openFig(){auto=null;var c=$('dlgC');c.innerHTML=head('🎨','Deine Figur','Aussehen ändern – gratis',true)+'<div id="figBox"></div><div class="row"><button class="btn gr" id="figOk">✔ Fertig</button></div>';ov('dlg',true);c.scrollTop=0;
+ figEditor($('figBox'),function(){buildPlayer();});$('figOk').onclick=function(){ov('dlg',false);save();hud();buildCastle();toast('🎨 Neue Figur gespeichert – denk an deinen neuen Speicher-Code 💾');};if($('dX'))$('dX').onclick=$('figOk').onclick;}
+function swatches(){figEditor($('figStart'));return;var a=$('swShirt'),b=$('swSkin');SHIRTS.forEach(function(c,i){var x=document.createElement('button');x.className='sw'+(i===S.shirt?' on':'');x.style.background=c;x.setAttribute('aria-label','Farbe '+(i+1));x.onclick=function(){S.shirt=i;Array.prototype.forEach.call(a.querySelectorAll('.sw'),function(y){y.className='sw';});x.className='sw on';};a.appendChild(x);});
  SKINS.forEach(function(c,i){var x=document.createElement('button');x.className='sw'+(i===S.skin?' on':'');x.style.background=c;x.setAttribute('aria-label','Hautfarbe '+(i+1));x.onclick=function(){S.skin=i;Array.prototype.forEach.call(b.querySelectorAll('.sw'),function(y){y.className='sw';});x.className='sw on';};b.appendChild(x);});}
 var started=false;
 function begin(isNew){PL.yaw=0;PL.pitch=-.08;PL.x=START.x;PL.z=START.z;PL.y=1;
@@ -1112,7 +1318,34 @@ function begin(isNew){PL.yaw=0;PL.pitch=-.08;PL.x=START.x;PL.z=START.z;PL.y=1;
  else{buildCastle();buildPlayer();}
  ov('start',false);$('hud').className='on';hud();save();
  if(isNew)setTimeout(function(){showIntro(0);},400);else setTimeout(function(){toast('Hi '+S.name+'! Folge dem 🧭 zu '+AREAS[rec()].npc+'.');},600);}
-function init(){swatches();
+/* ---------- Lehrer-Übersicht (?lehrer) ---------- */
+function teacherMode(){
+ ['start','cv'].forEach(function(id){var e=$(id);if(e)e.style.display='none';});
+ var hud=document.querySelectorAll('#topL,#topR,#topM,#joy,#jump,#hint,#bJump,#chip');for(var i=0;i<hud.length;i++)hud[i].style.display='none';
+ var st=document.createElement('style');st.textContent='#teach{position:fixed;top:0;right:0;bottom:0;left:0;overflow:auto;-webkit-overflow-scrolling:touch;background:#f6f1e3;color:#10324a;font-family:inherit;z-index:100;padding:18px}#teach h1{margin:0 0 4px}#teach textarea{width:100%;min-height:150px;font:16px/1.4 ui-monospace,Menlo,monospace;border:2px solid #9fd8df;border-radius:12px;padding:10px;box-sizing:border-box}#teach table{border-collapse:collapse;margin-top:12px;background:#fff;font-size:14px}#teach th,#teach td{border:1px solid #d8cfb8;padding:5px 7px;text-align:center}#teach th{background:#10324a;color:#fff;font-size:12px;vertical-align:bottom}#teach td.n{text-align:left;font-weight:800}.c0{background:#ffe1dc}.c1{background:#fff3c4}.c2{background:#dff3d8}.c3{background:#a8e0a0;font-weight:900}#teach .tb{display:inline-block;margin:8px 6px 0 0;padding:10px 16px;border-radius:12px;border:0;font-weight:900;font-size:16px;background:#1f5fa8;color:#fff}#teach .tw{overflow-x:auto}#teach .bad{color:#c1121f;font-weight:800}@media print{#teach{position:static;padding:0}#teach .np{display:none}}';document.head.appendChild(st);
+ var d=document.createElement('div');d.id='teach';
+ d.innerHTML='<h1>🏝️ Grammar Island · Klassenübersicht</h1><p class="np" style="margin:0 0 10px">Füge die Speicher-Codes der Klasse ein (einer pro Zeile, z. B. aus TaskCards kopiert). Die Codes werden nur hier im Browser ausgewertet – nichts wird gespeichert oder verschickt.</p>'+
+ '<textarea id="tCodes" class="np" placeholder="LENA-XXXXX-XXXXX-XXXXX&#10;OLE-XXXXX-XXXXX-XXXXX"></textarea><div class="np"><button class="tb" id="tGo">📊 Auswerten</button><button class="tb" id="tPrint" style="background:#3aa655">🖨️ Drucken</button><button class="tb" id="tCsv" style="background:#7b4fa0">📋 Als Tabelle kopieren</button></div><div id="tOut"></div>'+
+ '<p style="font-size:13px;margin-top:14px">Legende: ★ = Basis · ★★ = Aufbau · ★★★ = Profi geschafft (mind. 6 von 8 Punkten). Rot = Bereich noch nicht geschafft.</p>';
+ document.body.appendChild(d);
+ var rows=[];
+ function run(){var lines=$('tCodes').value.split(/[\n,;]+/);rows=[];var bad=[];
+  lines.forEach(function(l){var c=l.replace(/^[^A-Za-zÄÖÜ]*/,'').trim();if(!c)return;var m=c.toUpperCase().match(/[A-Z]{1,8}\s*-?\s*[2-9A-Z]{5}\s*-?\s*[2-9A-Z]{5}\s*-?\s*[2-9A-Z]{5}(?:\s*-?\s*[2-9A-Z]{5})?/);var o=m?readCode(m[0]):null;if(o){o.code=m[0].replace(/\s+/g,'');rows.push(o);}else bad.push(c);});
+  var best={};rows.forEach(function(o){var t=o.flags.reduce(function(a,b){return a+b;},0);o.total=t;var k=o.name;if(!best[k]||t>best[k].total)best[k]=o;});
+  rows=Object.keys(best).map(function(k){return best[k];}).sort(function(a,b){return a.name.localeCompare(b.name);});
+  var h='<div class="tw"><table><tr><th>Name</th>'+AREAS.map(function(a){return '<th title="'+a.de+'">'+a.icon+'<br>G'+(a.n<10?'0':'')+a.n+'</th>';}).join('')+'<th>Flaggen<br>(von 36)</th><th>Bauplatz</th></tr>';
+  rows.forEach(function(o){var sg=0,f=o.total;for(var i=0;i<STAGE_AT.length;i++)if(f>=STAGE_AT[i])sg=i;h+='<tr><td class="n">'+o.name+'</td>'+o.flags.map(function(v){return '<td class="c'+v+'">'+(v?new Array(v+1).join('★'):'–')+'</td>';}).join('')+'<td><b>'+f+'</b></td><td>'+STAGE_NAME[sg]+'</td></tr>';});
+  if(rows.length){h+='<tr><td class="n">Klasse (Ø)</td>'+AREAS.map(function(a,i){var s=0,z=0;rows.forEach(function(o){s+=o.flags[i];if(!o.flags[i])z++;});return '<td title="'+z+' ohne Flagge">'+(s/rows.length).toFixed(1)+'<br><small>'+z+'× –</small></td>';}).join('')+'<td>'+(rows.reduce(function(a,o){return a+o.total;},0)/rows.length).toFixed(1)+'</td><td></td></tr>';}
+  h+='</table></div>';
+  if(rows.length){var weak=AREAS.map(function(a,i){var z=0;rows.forEach(function(o){if(!o.flags[i])z++;});return {a:a,z:z};}).filter(function(x){return x.z>0;}).sort(function(a,b){return b.z-a.z;}).slice(0,4);
+   if(weak.length)h+='<p><b>Noch offen bei vielen:</b> '+weak.map(function(x){return x.a.icon+' '+x.a.title+' ('+x.a.de+'): '+x.z+' von '+rows.length;}).join(' · ')+'</p>';}
+  h+='<p>'+rows.length+' Kinder ausgewertet.'+(bad.length?' <span class="bad">Nicht lesbar ('+bad.length+'): '+bad.map(function(b){return b.replace(/</g,'');}).join(', ')+'</span> – Tippfehler? (0/O, 1/I gibt es im Code nicht.)':'')+'</p>';
+  $('tOut').innerHTML=h;}
+ $('tGo').onclick=run;$('tPrint').onclick=function(){window.print();};
+ $('tCsv').onclick=function(){if(!rows.length)run();var t='Name\t'+AREAS.map(function(a){return 'G'+(a.n<10?'0':'')+a.n+' '+a.title;}).join('\t')+'\tFlaggen\n'+rows.map(function(o){return o.name+'\t'+o.flags.join('\t')+'\t'+o.total;}).join('\n');
+  var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');$('tCsv').textContent='✅ Kopiert – in Excel/Numbers einfügen';}catch(e){}document.body.removeChild(ta);};}
+
+function init(){if(/lehrer/i.test(location.search+location.hash)){teacherMode();return;}swatches();
  var sv=null;try{sv=JSON.parse(localStorage.getItem(SAVEKEY)||'null');}catch(e){}
  if(sv&&sv.code&&readCode(sv.code)){$('contBox').style.display='block';$('bCont').textContent='⏩ Weiterspielen als '+(sv.name||readCode(sv.code).name);$('bCont').onclick=function(){applyLoaded(readCode(sv.code),sv.name);begin();};}
  $('bNew').onclick=function(){var n=$('nm').value.trim();if(!/[A-Za-zÄÖÜäöüß]/.test(n)){$('nmErr').textContent='Bitte gib deinen Vornamen ein.';return;}S.name=n.slice(0,12);S.flags=[0,0,0,0,0,0,0,0,0,0,0,0];S.coins=0;S.tickets=2;S.own=0;S.pet=0;S.hat=0;begin(true);};
@@ -1122,7 +1355,7 @@ function init(){swatches();
  $('bLoad').onclick=function(){var o=readCode($('codeIn').value);if(!o){$('codeErr').textContent='Dieser Code stimmt nicht. Bitte genau abschreiben (ohne 0, 1, O und I).';return;}applyLoaded(o);begin();};
  $('codeIn').onkeydown=function(e){if(e.key==='Enter')$('bLoad').click();};
  if(typeof THREE==='undefined')$('loadMsg').textContent='⚠️ Die 3D-Grafik konnte nicht geladen werden. Bitte Internetverbindung prüfen und neu laden.';
- window.__gi={OB:OB,startObby:startObby,finishObby:finishObby,showIntro:showIntro,celebrate:celebrate,showTask:showTask,buildCastle:buildCastle,buildPlayer:buildPlayer,S:S,PL:PL,makeCode:makeCode,readCode:readCode,startRound:startRound,openArea:openArea,get RD(){return RD;},get MG(){return MG;},AREAS:AREAS,NPCS:NPCS,H:H,isRight:isRight,norm:norm,finishRound:finishRound,stage:stage,walkTo:walkTo,openShop:openShop,openArcade:openArcade,startMG:startMG,mgInput:mgInput,q2:q2,setView:function(v){view3=v;},GEN:GEN};}
+ window.__gi={openFig:openFig,figSVG:figSVG,OB:OB,startObby:startObby,finishObby:finishObby,showIntro:showIntro,celebrate:celebrate,showTask:showTask,buildCastle:buildCastle,buildPlayer:buildPlayer,S:S,PL:PL,makeCode:makeCode,readCode:readCode,startRound:startRound,openArea:openArea,get RD(){return RD;},get MG(){return MG;},AREAS:AREAS,NPCS:NPCS,H:H,isRight:isRight,norm:norm,finishRound:finishRound,stage:stage,walkTo:walkTo,openShop:openShop,openArcade:openArcade,startMG:startMG,mgInput:mgInput,q2:q2,setView:function(v){view3=v;},GEN:GEN};}
 init();
 })();
 
